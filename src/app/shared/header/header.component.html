@@ -41,7 +41,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
-        <span class="badge-count" *ngIf="cart?.items?.length > 0">{{ cart.items.length }}</span>
+        <span class="badge-count" *ngIf="cart && cart.items && cart.items.length > 0">{{ cart.items.length }}</span>
       </button>
 
       <!-- Mobile Hamburger -->
@@ -105,7 +105,7 @@
 <div class="mini-cart-overlay" [class.open]="miniCartOpen" (click)="closeMiniCart()"></div>
 <div class="mini-cart" [class.open]="miniCartOpen">
   <div class="mini-cart-header">
-    <h3>Your Cart ({{ cart?.items?.length || 0 }})</h3>
+    <h3>Your Cart ({{ (cart && cart.items) ? cart.items.length : 0 }})</h3>
     <button class="icon-btn" (click)="closeMiniCart()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -114,12 +114,12 @@
   </div>
 
   <div class="mini-cart-body">
-    <div *ngIf="!cart?.items?.length" class="mini-cart-empty">
+    <div *ngIf="!cart.items.length" class="mini-cart-empty">
       <p>Your cart is empty.</p>
       <a routerLink="/shop" class="btn btn-primary btn-sm" (click)="closeMiniCart()">Shop Now</a>
     </div>
 
-    <div class="mini-cart-items" *ngIf="cart?.items?.length > 0">
+    <div class="mini-cart-items" *ngIf="cart.items.length > 0">
       <div *ngFor="let item of cart.items; let i = index" class="mini-cart-item">
         <img [src]="item.product.images[0]" [alt]="item.product.name">
         <div class="item-info">
@@ -136,7 +136,7 @@
     </div>
   </div>
 
-  <div class="mini-cart-footer" *ngIf="cart?.items?.length > 0">
+  <div class="mini-cart-footer" *ngIf="cart.items.length > 0">
     <div class="subtotal-row">
       <span>Subtotal</span>
       <strong>${{ cart.subtotal | number:'1.2-2' }}</strong>

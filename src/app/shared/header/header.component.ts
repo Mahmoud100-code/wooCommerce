@@ -12,7 +12,7 @@ import { Product } from '../../models/product.model';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
-  cart!: Cart;
+  cart: Cart = { items: [], subtotal: 0, discount: 0, shippingCost: 0, total: 0 };
   wishlistCount = 0;
   isScrolled = false;
   mobileMenuOpen = false;
