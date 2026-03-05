@@ -1,0 +1,78 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb"><a routerLink="/">Home</a><span class="sep">/</span><span>About Us</span></nav>
+    <h1>About ShopWave</h1>
+    <p>Our story, our values, and our commitment to you.</p>
+  </div>
+</div>
+
+<!-- Mission -->
+<section class="section">
+  <div class="container mission-layout">
+    <div class="mission-text">
+      <span class="eyebrow">Our Mission</span>
+      <h2>Fashion that feels good — for you and the planet</h2>
+      <p>ShopWave was founded in 2019 with a simple belief: great style shouldn't come at the expense of the environment or the people who make our clothes.</p>
+      <p>We partner with factories that pay fair wages, use certified sustainable materials, and design pieces built to last — not trends built to be thrown away.</p>
+      <a routerLink="/shop" class="btn btn-primary mt-16">Shop the Collection</a>
+    </div>
+    <div class="mission-image">
+      <div class="image-placeholder">Our Story Image</div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section bg-grey">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Values</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">&#127807;</div>
+        <h3>Sustainable Materials</h3>
+        <p>We use organic cotton, recycled polyester, and TENCEL™ lyocell certified by the Rainforest Alliance.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#9978;</div>
+        <h3>Ethical Manufacturing</h3>
+        <p>Every factory partner is audited annually. We guarantee fair wages, safe conditions, and no child labour.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#128230;</div>
+        <h3>Carbon-Neutral Delivery</h3>
+        <p>We offset 100% of shipping emissions through reforestation and renewable energy projects.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#9921;</div>
+        <h3>Circular Fashion</h3>
+        <p>Send us back worn ShopWave pieces and receive store credit. We recycle or resell — nothing to landfill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section section">
+  <div class="container stats-grid">
+    <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Happy Customers</span></div>
+    <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Satisfaction Rate</span></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-label">Countries Served</span></div>
+    <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Average Rating</span></div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section bg-grey">
+  <div class="container">
+    <div class="section-header"><h2>Meet the Team</h2></div>
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let m of [{name:'Alex Chen', role:'Founder & CEO'},{name:'Maya Patel', role:'Head of Design'},{name:'Sam Brooks', role:'Sustainability Lead'},{name:'Zara Kim', role:'Head of Operations'}]">
+        <div class="team-avatar">{{ m.name[0] }}</div>
+        <h4>{{ m.name }}</h4>
+        <p>{{ m.role }}</p>
+      </div>
+    </div>
+  </div>
+</section>

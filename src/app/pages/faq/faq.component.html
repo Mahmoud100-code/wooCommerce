@@ -1,0 +1,32 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb"><a routerLink="/">Home</a><span class="sep">/</span><span>FAQ</span></nav>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about orders, returns, and more.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container faq-layout">
+    <div *ngFor="let section of sections" class="faq-section">
+      <h2>{{ section.title }}</h2>
+      <div class="accordion">
+        <div *ngFor="let faq of section.faqs" class="accordion-item" [class.open]="faq.open">
+          <button class="accordion-header" (click)="toggle(faq)">
+            <span>{{ faq.q }}</span>
+            <span class="icon">{{ faq.open ? '−' : '+' }}</span>
+          </button>
+          <div class="accordion-body" *ngIf="faq.open">
+            <p>{{ faq.a }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-cta">
+      <h3>Still have questions?</h3>
+      <p>Our support team is available Monday–Friday, 9am–6pm EST.</p>
+      <a routerLink="/contact" class="btn btn-primary">Contact Us</a>
+    </div>
+  </div>
+</section>

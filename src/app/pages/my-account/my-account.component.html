@@ -1,0 +1,82 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb"><a routerLink="/">Home</a><span class="sep">/</span><span>My Account</span></nav>
+    <h1>My Account</h1>
+  </div>
+</div>
+
+<div class="container account-layout section">
+  <!-- Sidebar -->
+  <aside class="account-sidebar">
+    <div class="user-card">
+      <div class="user-avatar">J</div>
+      <div>
+        <div class="user-name">John Doe</div>
+        <div class="user-email">john@example.com</div>
+      </div>
+    </div>
+    <nav class="account-nav">
+      <button *ngFor="let tab of tabs" class="account-nav-btn" [class.active]="activeTab === tab.id" (click)="setTab(tab.id)">
+        {{ tab.label }}
+      </button>
+      <a routerLink="/wishlist" class="account-nav-btn">Wishlist</a>
+    </nav>
+  </aside>
+
+  <!-- Content -->
+  <div class="account-content">
+
+    <!-- Orders -->
+    <div *ngIf="activeTab === 'orders'">
+      <h2>Order History</h2>
+      <div *ngIf="!orders.length" class="no-orders">
+        <p>You haven't placed any orders yet.</p>
+        <a routerLink="/shop" class="btn btn-primary">Start Shopping</a>
+      </div>
+      <div class="orders-table" *ngIf="orders.length">
+        <div class="orders-head">
+          <span>Order</span><span>Date</span><span>Status</span><span>Total</span><span>Action</span>
+        </div>
+        <div *ngFor="let order of orders" class="order-row">
+          <span class="order-num">{{ order.number }}</span>
+          <span class="order-date">{{ order.createdAt | date:'MMM d, y' }}</span>
+          <span class="order-status" [class]="getStatusClass(order.status)">{{ order.status | titlecase }}</span>
+          <span class="order-total">${{ order.total | number:'1.2-2' }}</span>
+          <a [routerLink]="['/order-confirmation', order.id]" class="btn btn-sm btn-outline">View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Addresses -->
+    <div *ngIf="activeTab === 'addresses'">
+      <h2>Address Book</h2>
+      <div class="address-grid">
+        <div class="address-card">
+          <h4>Billing Address</h4>
+          <p>John Doe<br>123 Main Street<br>New York, NY 10001<br>United States</p>
+          <button class="btn btn-sm btn-outline-dark">Edit</button>
+        </div>
+        <div class="address-card">
+          <h4>Shipping Address</h4>
+          <p>John Doe<br>123 Main Street<br>New York, NY 10001<br>United States</p>
+          <button class="btn btn-sm btn-outline-dark">Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Details -->
+    <div *ngIf="activeTab === 'account'">
+      <h2>Account Details</h2>
+      <div class="account-form">
+        <div class="form-grid-2">
+          <div class="form-group"><label>First Name</label><input type="text" value="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" value="Doe"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" value="john@example.com"></div>
+        <div class="form-group"><label>New Password</label><input type="password" placeholder="Leave blank to keep current"></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="Confirm new password"></div>
+        <button class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>

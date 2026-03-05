@@ -1,0 +1,96 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="sep">/</span>
+      <span>Shop</span>
+    </nav>
+    <h1>Shop All Products</h1>
+    <p>{{ filteredProducts.length }} products found</p>
+  </div>
+</div>
+
+<div class="shop-layout container">
+
+  <!-- Sidebar Filters -->
+  <aside class="sidebar" [class.open]="showFilters">
+    <div class="sidebar-header">
+      <h3>Filters</h3>
+      <button class="sidebar-close" (click)="toggleFilters()">&#10005;</button>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="filter-group">
+      <h4 class="filter-title">Category</h4>
+      <ul class="filter-list">
+        <li *ngFor="let cat of categories">
+          <button class="filter-btn" [class.active]="activeCategory === cat.id" (click)="setCategory(cat.id)">
+            {{ cat.label }}
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Price Filter -->
+    <div class="filter-group">
+      <h4 class="filter-title">Price Range</h4>
+      <div class="price-inputs">
+        <div class="price-field">
+          <label>Min</label>
+          <input type="number" [(ngModel)]="priceMin" (change)="onPriceChange()" min="0" max="300">
+        </div>
+        <span class="price-dash">—</span>
+        <div class="price-field">
+          <label>Max</label>
+          <input type="number" [(ngModel)]="priceMax" (change)="onPriceChange()" min="0" max="1000">
+        </div>
+      </div>
+      <input type="range" [(ngModel)]="priceMax" (input)="onPriceChange()" min="0" max="300" class="range-slider">
+      <div class="price-range-labels">
+        <span>${{ priceMin }}</span><span>${{ priceMax }}</span>
+      </div>
+    </div>
+
+    <!-- On Sale Filter -->
+    <div class="filter-group">
+      <h4 class="filter-title">Availability</h4>
+      <button class="filter-btn" [class.active]="activeCategory === 'sale'" (click)="setCategory('sale')">
+        On Sale Only
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Grid -->
+  <main class="shop-main">
+    <!-- Top Bar -->
+    <div class="shop-topbar">
+      <button class="filter-toggle btn btn-outline-dark btn-sm" (click)="toggleFilters()">
+        &#9776; Filters
+      </button>
+      <div class="category-tabs">
+        <button *ngFor="let cat of categories" class="cat-tab" [class.active]="activeCategory === cat.id"
+          (click)="setCategory(cat.id)">
+          {{ cat.label }}
+        </button>
+      </div>
+      <div class="sort-wrap">
+        <select [(ngModel)]="sortBy" (change)="onSortChange()">
+          <option *ngFor="let opt of sortOptions" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="products-grid" *ngIf="filteredProducts.length > 0">
+      <app-product-card *ngFor="let product of filteredProducts" [product]="product"></app-product-card>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredProducts.length === 0">
+      <div class="icon">&#128722;</div>
+      <h3>No products found</h3>
+      <p>Try adjusting your filters or browse all products.</p>
+      <button class="btn btn-primary" (click)="setCategory('all')">View All Products</button>
+    </div>
+  </main>
+</div>

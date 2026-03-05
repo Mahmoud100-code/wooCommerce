@@ -1,0 +1,210 @@
+<div *ngIf="product">
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a><span class="sep">/</span>
+        <a routerLink="/shop">Shop</a><span class="sep">/</span>
+        <a routerLink="/shop" [queryParams]="{category: product.category.toLowerCase()}">{{ product.category }}</a><span
+          class="sep">/</span>
+        <span>{{ product.name }}</span>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container product-layout">
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="gallery-thumbs">
+        <button *ngFor="let img of product.images; let i = index" class="thumb" [class.active]="i === selectedImage"
+          (click)="selectImage(i)">
+          <img [src]="img" [alt]="product.name + ' image ' + (i+1)">
+        </button>
+      </div>
+      <div class="gallery-main">
+        <img [src]="product.images[selectedImage]" [alt]="product.name" class="main-img">
+        <div class="img-badges">
+          <span *ngIf="product.isNew" class="badge badge-new">New</span>
+          <span *ngIf="product.salePrice" class="badge badge-sale">-{{ discountPercent }}% OFF</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="product-info">
+      <p class="product-brand">{{ product.brand }}</p>
+      <h1 class="product-title">{{ product.name }}</h1>
+
+      <!-- Rating -->
+      <div class="rating-row">
+        <div class="stars">
+          <span *ngFor="let s of stars; let i = index" class="star" [class.empty]="i >= product.rating">&#9733;</span>
+        </div>
+        <a href="#reviews" class="rating-link">{{ product.rating }} / 5 — {{ product.reviewCount }} Reviews</a>
+        <span class="verified-badge">Verified</span>
+      </div>
+
+      <!-- Price -->
+      <div class="price-block">
+        <span class="price-current">${{ effectivePrice | number:'1.2-2' }}</span>
+        <span *ngIf="product.salePrice" class="price-original">${{ product.price | number:'1.2-2' }}</span>
+        <span *ngIf="product.salePrice" class="price-save">Save {{ discountPercent }}%</span>
+      </div>
+
+      <p class="short-desc">{{ product.shortDescription }}</p>
+      <hr>
+
+      <!-- Color Selector -->
+      <div class="selector-group" *ngIf="product.colors?.length">
+        <div class="selector-label">Color: <strong>{{ selectedColor }}</strong></div>
+        <div class="color-options">
+          <button *ngFor="let color of product.colors" class="color-btn" [class.active]="selectedColor === color"
+            (click)="selectColor(color)" [title]="color">
+            {{ color }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="selector-group" *ngIf="product.sizes?.length">
+        <div class="selector-label">Size: <strong>{{ selectedSize }}</strong>
+          <a href="#" class="size-guide-link">Size Guide</a>
+        </div>
+        <div class="size-options">
+          <button *ngFor="let size of product.sizes" class="size-btn" [class.active]="selectedSize === size"
+            (click)="selectSize(size)">
+            {{ size }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="quantity-row">
+        <div class="qty-selector">
+          <button class="qty-btn" (click)="changeQty(-1)">−</button>
+          <span class="qty-val">{{ quantity }}</span>
+          <button class="qty-btn" (click)="changeQty(1)">+</button>
+        </div>
+        <div class="stock-info" [class.low]="product.stock < 10">
+          <span *ngIf="product.stock > 10">In Stock</span>
+          <span *ngIf="product.stock <= 10 && product.stock > 0">Only {{ product.stock }} left!</span>
+          <span *ngIf="product.stock === 0">Out of Stock</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-buttons">
+        <button class="btn btn-primary btn-lg" [class.added]="addedToCart" [disabled]="product.stock === 0"
+          (click)="addToCart()">
+          {{ addedToCart ? '✓ Added to Cart!' : (product.stock === 0 ? 'Out of Stock' : 'Add to Cart') }}
+        </button>
+        <button class="wishlist-btn" [class.active]="isWishlisted" (click)="toggleWishlist()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          {{ isWishlisted ? 'Wishlisted' : 'Add to Wishlist' }}
+        </button>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="trust-badge"><span>&#128666;</span> Free shipping over $75</div>
+        <div class="trust-badge"><span>&#8634;</span> Free 30-day returns</div>
+        <div class="trust-badge"><span>&#128274;</span> Secure checkout</div>
+      </div>
+
+      <!-- Meta -->
+      <div class="product-meta">
+        <span>SKU: {{ product.sku }}</span>
+        <span>Category: <a [routerLink]="'/shop'" [queryParams]="{category: product.category.toLowerCase()}">{{
+            product.category }}</a></span>
+        <span *ngIf="product.tags?.length">Tags: {{ product.tags.join(', ') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-section container">
+    <div class="tab-nav" id="reviews">
+      <button *ngFor="let tab of tabs" class="tab-btn" [class.active]="activeTab === tab" (click)="setActiveTab(tab)">
+        {{ tab | titlecase }}
+        <span *ngIf="tab === 'reviews'">({{ reviews.length }})</span>
+      </button>
+    </div>
+
+    <!-- Description Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'description'">
+      <p class="desc-text">{{ product.description }}</p>
+    </div>
+
+    <!-- Specifications Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'specifications'">
+      <table class="spec-table">
+        <tbody>
+          <tr *ngFor="let spec of specEntries">
+            <td class="spec-key">{{ spec.key }}</td>
+            <td class="spec-val">{{ spec.value }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'reviews'">
+      <div *ngIf="reviews.length === 0" class="no-reviews">No reviews yet. Be the first to review this product!</div>
+      <div class="reviews-list">
+        <div *ngFor="let review of reviews" class="review-item">
+          <div class="review-header">
+            <div class="reviewer-avatar">{{ review.author[0] }}</div>
+            <div>
+              <div class="reviewer-name">{{ review.author }}</div>
+              <div class="review-date">{{ review.date | date:'MMMM d, y' }}</div>
+            </div>
+            <div class="review-stars">
+              <span *ngFor="let s of ratingStars(review.rating)" class="star" [class.filled]="s">&#9733;</span>
+            </div>
+            <span *ngIf="review.verified" class="verified-pill">Verified Purchase</span>
+          </div>
+          <h4 class="review-title">{{ review.title }}</h4>
+          <p class="review-body">{{ review.body }}</p>
+          <span class="helpful-count">{{ review.helpful }} people found this helpful</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shipping Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'shipping'">
+      <div class="shipping-grid">
+        <div class="shipping-block">
+          <h4>Shipping Options</h4>
+          <ul>
+            <li><strong>Standard (5–7 days):</strong> FREE on orders over $75 / $5.99 otherwise</li>
+            <li><strong>Express (2–3 days):</strong> $9.99</li>
+            <li><strong>Overnight:</strong> $24.99</li>
+          </ul>
+        </div>
+        <div class="shipping-block">
+          <h4>Returns Policy</h4>
+          <ul>
+            <li>Free returns within 30 days of delivery</li>
+            <li>Items must be unworn, unwashed with original tags</li>
+            <li>Refund processed within 5–7 business days</li>
+            <li><a routerLink="/faq">View full returns policy →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <section class="related-section section" *ngIf="relatedProducts.length">
+    <div class="container">
+      <div class="section-header">
+        <h2>You Might Also Like</h2>
+      </div>
+      <div class="related-grid">
+        <app-product-card *ngFor="let p of relatedProducts" [product]="p"></app-product-card>
+      </div>
+    </div>
+  </section>
+</div>

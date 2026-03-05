@@ -1,0 +1,12 @@
+.mission-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; @media (max-width: 900px) { grid-template-columns: 1fr; } }
+.mission-text { .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: var(--accent); display: block; margin-bottom: 12px; } h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; } p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px; } }
+.mission-image { .image-placeholder { aspect-ratio: 4/5; background: var(--bg-secondary); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: var(--text-light); border: 2px dashed var(--border); } }
+.bg-grey { background: var(--bg-secondary); }
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); } @media (max-width: 480px) { grid-template-columns: 1fr; } }
+.value-card { background: #fff; border-radius: var(--radius); padding: 28px; text-align: center; border: 1px solid var(--border); .value-icon { font-size: 2.4rem; margin-bottom: 14px; } h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; } p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; } }
+.stats-section { background: var(--primary); color: #fff; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; @media (max-width: 768px) { grid-template-columns: repeat(2, 1fr); } }
+.stat { .stat-num { display: block; font-size: 2.5rem; font-weight: 800; margin-bottom: 6px; } .stat-label { color: rgba(255,255,255,0.7); font-size: 0.9rem; } }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; @media (max-width: 768px) { grid-template-columns: repeat(2, 1fr); } }
+.team-card { text-align: center; .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; } h4 { font-weight: 700; margin-bottom: 4px; } p { font-size: 0.875rem; color: var(--text-secondary); } }
+.mt-16 { margin-top: 16px; }

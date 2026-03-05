@@ -1,0 +1,114 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a><span class="sep">/</span><span>Cart</span>
+    </nav>
+    <h1>Shopping Cart</h1>
+  </div>
+</div>
+
+<div class="container cart-layout">
+
+  <!-- Empty Cart -->
+  <div class="empty-state" *ngIf="!cart?.items?.length">
+    <div class="icon">&#128722;</div>
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added anything to your cart yet.</p>
+    <a routerLink="/shop" class="btn btn-primary btn-lg">Continue Shopping</a>
+  </div>
+
+  <!-- Cart Content -->
+  <ng-container *ngIf="cart?.items?.length">
+    <div class="cart-items">
+      <div class="cart-table-head">
+        <span>Product</span>
+        <span>Price</span>
+        <span>Quantity</span>
+        <span>Total</span>
+      </div>
+
+      <div *ngFor="let item of cart.items; let i = index" class="cart-row">
+        <div class="cart-product">
+          <a [routerLink]="['/product', item.product.slug]">
+            <img [src]="item.product.images[0]" [alt]="item.product.name">
+          </a>
+          <div class="cart-product-info">
+            <a [routerLink]="['/product', item.product.slug]" class="product-name">{{ item.product.name }}</a>
+            <div class="product-meta" *ngIf="item.selectedColor || item.selectedSize">
+              <span *ngIf="item.selectedSize">Size: {{ item.selectedSize }}</span>
+              <span *ngIf="item.selectedColor">Color: {{ item.selectedColor }}</span>
+            </div>
+            <button class="remove-link" (click)="removeItem(i)">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-price">${{ item.unitPrice | number:'1.2-2' }}</div>
+
+        <div class="cart-qty">
+          <div class="qty-control">
+            <button (click)="updateQty(i, item.quantity - 1)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="updateQty(i, item.quantity + 1)">+</button>
+          </div>
+        </div>
+
+        <div class="cart-total">${{ (item.unitPrice * item.quantity) | number:'1.2-2' }}</div>
+      </div>
+
+      <!-- Coupon -->
+      <div class="coupon-row">
+        <div class="coupon-form">
+          <input type="text" [(ngModel)]="couponCode" placeholder="Coupon code (e.g. WELCOME10)" (keyup.enter)="applyCoupon()">
+          <button class="btn btn-outline-dark" (click)="applyCoupon()" [disabled]="!!cart.coupon">Apply</button>
+        </div>
+        <div class="coupon-feedback">
+          <div class="alert alert-success" *ngIf="couponSuccess">{{ couponSuccess }} <button (click)="removeCoupon()">Remove</button></div>
+          <div class="alert alert-danger"  *ngIf="couponError">{{ couponError }}</div>
+        </div>
+        <div class="hint-codes">Try: <code>WELCOME10</code>, <code>SAVE20</code>, <code>FLAT15</code></div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <aside class="cart-summary">
+      <h3>Order Summary</h3>
+
+      <div class="summary-row">
+        <span>Subtotal ({{ cart.items.length }} items)</span>
+        <span>${{ cart.subtotal | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-row discount" *ngIf="cart.discount > 0">
+        <span>Discount ({{ cart.coupon?.code }})</span>
+        <span>-${{ cart.discount | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span *ngIf="cart.shippingCost > 0">${{ cart.shippingCost | number:'1.2-2' }}</span>
+        <span *ngIf="cart.shippingCost === 0" class="free-ship">FREE</span>
+      </div>
+
+      <div class="shipping-notice" *ngIf="cart.shippingCost > 0">
+        Add ${{ (75 - cart.subtotal + cart.discount) | number:'1.2-2' }} more to qualify for free shipping.
+      </div>
+
+      <hr>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span>${{ cart.total | number:'1.2-2' }}</span>
+      </div>
+
+      <a routerLink="/checkout" class="btn btn-primary btn-full btn-lg">Proceed to Checkout</a>
+      <a routerLink="/shop" class="btn btn-ghost btn-full mt-8">Continue Shopping</a>
+
+      <div class="payment-methods">
+        <p>We accept:</p>
+        <div class="pay-icons">
+          <span>VISA</span><span>MC</span><span>PayPal</span><span>Apple Pay</span>
+        </div>
+      </div>
+    </aside>
+  </ng-container>
+</div>

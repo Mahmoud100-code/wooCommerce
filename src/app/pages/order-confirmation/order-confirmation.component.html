@@ -1,0 +1,59 @@
+<div class="confirmation-page">
+  <div class="container" *ngIf="order">
+    <div class="confirm-card">
+      <div class="success-icon">&#10003;</div>
+      <h1>Thank You, {{ order.billing.firstName }}!</h1>
+      <p class="subtitle">Your order has been placed and is being processed.</p>
+
+      <div class="order-ref">
+        <span>Order Number:</span>
+        <strong>{{ order.number }}</strong>
+      </div>
+
+      <p class="email-note">A confirmation email has been sent to <strong>{{ order.billing.email }}</strong></p>
+
+      <div class="order-summary-box">
+        <h3>Order Details</h3>
+        <div class="order-items-list">
+          <div *ngFor="let item of order.items" class="confirm-item">
+            <img [src]="item.product.images[0]" [alt]="item.product.name">
+            <div class="item-info">
+              <div class="item-name">{{ item.product.name }}</div>
+              <div class="item-variant" *ngIf="item.selectedSize || item.selectedColor">
+                {{ item.selectedSize }} {{ item.selectedColor ? '· ' + item.selectedColor : '' }}
+              </div>
+              <div class="item-qty">Qty: {{ item.quantity }}</div>
+            </div>
+            <div class="item-total">${{ (item.unitPrice * item.quantity) | number:'1.2-2' }}</div>
+          </div>
+        </div>
+        <div class="totals">
+          <div class="total-row"><span>Subtotal</span><span>${{ order.subtotal | number:'1.2-2' }}</span></div>
+          <div class="total-row" *ngIf="order.discount > 0"><span>Discount</span><span class="green">-${{ order.discount | number:'1.2-2' }}</span></div>
+          <div class="total-row"><span>Shipping</span><span>{{ order.shippingCost === 0 ? 'Free' : '$' + (order.shippingCost | number:'1.2-2') }}</span></div>
+          <div class="total-row grand"><span>Total</span><strong>${{ order.total | number:'1.2-2' }}</strong></div>
+        </div>
+      </div>
+
+      <div class="shipping-to">
+        <h4>Shipping to:</h4>
+        <p>{{ order.shipping.firstName }} {{ order.shipping.lastName }}<br>
+           {{ order.shipping.address }}, {{ order.shipping.city }}, {{ order.shipping.state }} {{ order.shipping.zip }}<br>
+           {{ order.shipping.country }}</p>
+      </div>
+
+      <div class="confirm-actions">
+        <a routerLink="/" class="btn btn-primary btn-lg">Continue Shopping</a>
+        <a routerLink="/my-account" class="btn btn-outline-dark">View My Orders</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" *ngIf="!order">
+    <div class="empty-state">
+      <div class="icon">&#128722;</div>
+      <h3>Order not found</h3>
+      <a routerLink="/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </div>
+</div>

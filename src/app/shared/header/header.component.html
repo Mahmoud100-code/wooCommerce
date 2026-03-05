@@ -1,0 +1,149 @@
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="container header-inner">
+
+    <!-- Logo -->
+    <a routerLink="/" class="logo">
+      <span class="logo-mark">W</span>
+      <span class="logo-text">ShopWave</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         [queryParams]="item.query"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: item.path === '/'}"
+         class="nav-link">
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <!-- Search -->
+      <button class="icon-btn" (click)="toggleSearch()" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+
+      <!-- Wishlist -->
+      <a routerLink="/wishlist" class="icon-btn" aria-label="Wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="badge-count" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span>
+      </a>
+
+      <!-- Cart -->
+      <button class="icon-btn cart-btn" (click)="openMiniCart()" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="badge-count" *ngIf="cart?.items?.length > 0">{{ cart.items.length }}</span>
+      </button>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Menu" [class.open]="mobileMenuOpen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar Dropdown -->
+  <div class="search-bar" [class.open]="searchOpen">
+    <div class="container">
+      <div class="search-inner">
+        <input #searchInput type="text" [(ngModel)]="searchQuery" (input)="onSearchInput()"
+               placeholder="Search for products, brands..." class="search-input" autofocus>
+        <button class="icon-btn" (click)="toggleSearch()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="search-results" *ngIf="searchResults.length > 0">
+        <button *ngFor="let product of searchResults" class="search-result-item" (click)="goToProduct(product.slug)">
+          <img [src]="product.images[0]" [alt]="product.name">
+          <div>
+            <div class="result-name">{{ product.name }}</div>
+            <div class="result-price">${{ (product.salePrice ?? product.price) | number:'1.2-2' }}</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-overlay" [class.open]="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+  <div class="mobile-drawer" [class.open]="mobileMenuOpen">
+    <div class="drawer-header">
+      <span class="logo-text">ShopWave</span>
+      <button class="icon-btn" (click)="closeMobileMenu()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         [queryParams]="item.query"
+         (click)="closeMobileMenu()" class="drawer-link">
+        {{ item.label }}
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <a routerLink="/wishlist" (click)="closeMobileMenu()" class="drawer-link">Wishlist</a>
+      <a routerLink="/my-account" (click)="closeMobileMenu()" class="drawer-link">My Account</a>
+    </div>
+  </div>
+</header>
+
+<!-- Mini Cart Drawer -->
+<div class="mini-cart-overlay" [class.open]="miniCartOpen" (click)="closeMiniCart()"></div>
+<div class="mini-cart" [class.open]="miniCartOpen">
+  <div class="mini-cart-header">
+    <h3>Your Cart ({{ cart?.items?.length || 0 }})</h3>
+    <button class="icon-btn" (click)="closeMiniCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mini-cart-body">
+    <div *ngIf="!cart?.items?.length" class="mini-cart-empty">
+      <p>Your cart is empty.</p>
+      <a routerLink="/shop" class="btn btn-primary btn-sm" (click)="closeMiniCart()">Shop Now</a>
+    </div>
+
+    <div class="mini-cart-items" *ngIf="cart?.items?.length > 0">
+      <div *ngFor="let item of cart.items; let i = index" class="mini-cart-item">
+        <img [src]="item.product.images[0]" [alt]="item.product.name">
+        <div class="item-info">
+          <div class="item-name">{{ item.product.name }}</div>
+          <div class="item-meta" *ngIf="item.selectedSize || item.selectedColor">
+            {{ item.selectedSize }} {{ item.selectedColor ? '· ' + item.selectedColor : '' }}
+          </div>
+          <div class="item-price-row">
+            <span>{{ item.quantity }} × ${{ item.unitPrice | number:'1.2-2' }}</span>
+            <button class="remove-btn" (click)="removeFromCart(i)">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-cart-footer" *ngIf="cart?.items?.length > 0">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <strong>${{ cart.subtotal | number:'1.2-2' }}</strong>
+    </div>
+    <p class="shipping-note" *ngIf="cart.subtotal < 75">Add ${{ (75 - cart.subtotal) | number:'1.2-2' }} more for free shipping</p>
+    <p class="shipping-note free" *ngIf="cart.subtotal >= 75">You qualify for free shipping!</p>
+    <a routerLink="/cart" class="btn btn-outline-dark btn-full" (click)="closeMiniCart()">View Cart</a>
+    <button class="btn btn-primary btn-full mt-8" (click)="goToCheckout()">Checkout</button>
+  </div>
+</div>

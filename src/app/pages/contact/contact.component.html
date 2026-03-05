@@ -1,0 +1,54 @@
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb"><a routerLink="/">Home</a><span class="sep">/</span><span>Contact</span></nav>
+    <h1>Get in Touch</h1>
+    <p>We're here to help. Expect a reply within 24 hours.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container contact-layout">
+    <!-- Info -->
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="info-item">
+        <span class="info-icon">&#128231;</span>
+        <div><strong>Email</strong><a href="mailto:hello@shopwave.com">hello@shopwave.com</a></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">&#128222;</span>
+        <div><strong>Phone</strong><a href="tel:+18005550100">+1 (800) 555-0100</a></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">&#128344;</span>
+        <div><strong>Hours</strong><span>Monday – Friday, 9am – 6pm EST</span></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">&#128205;</span>
+        <div><strong>Address</strong><span>123 Commerce Street, New York, NY 10001</span></div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn">Facebook</a>
+        <a href="#" class="social-btn">Instagram</a>
+        <a href="#" class="social-btn">Twitter</a>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form-wrap">
+      <div class="alert alert-success" *ngIf="submitted">
+        Thanks, {{ form.name }}! We've received your message and will reply within 24 hours.
+      </div>
+      <form *ngIf="!submitted" (ngSubmit)="submit()" class="contact-form">
+        <h3>Send a Message</h3>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Full Name *</label><input type="text" [(ngModel)]="form.name" name="name" placeholder="Your name" required></div>
+          <div class="form-group"><label>Email *</label><input type="email" [(ngModel)]="form.email" name="email" placeholder="your@email.com" required></div>
+        </div>
+        <div class="form-group"><label>Subject</label><input type="text" [(ngModel)]="form.subject" name="subject" placeholder="How can we help?"></div>
+        <div class="form-group"><label>Message *</label><textarea [(ngModel)]="form.message" name="message" placeholder="Tell us more..." required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>

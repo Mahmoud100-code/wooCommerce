@@ -1,0 +1,177 @@
+<!-- Hero Banner -->
+<section class="hero" [style.background]="heroSlides[currentSlide].bg">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="eyebrow">{{ heroSlides[currentSlide].eyebrow }}</span>
+      <h1>{{ heroSlides[currentSlide].heading }}</h1>
+      <p>{{ heroSlides[currentSlide].sub }}</p>
+      <div class="hero-actions">
+        <a [routerLink]="heroSlides[currentSlide].ctaLink" class="btn btn-primary btn-lg">
+          {{ heroSlides[currentSlide].cta }}
+        </a>
+        <a routerLink="/about" class="btn btn-ghost" style="color:#fff; border: 2px solid rgba(255,255,255,0.4)">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-placeholder">
+        <span>Featured Collection</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Controls -->
+  <div class="hero-controls">
+    <button class="hero-arrow" (click)="prevSlide()">&#8592;</button>
+    <div class="hero-dots">
+      <button *ngFor="let s of heroSlides; let i = index"
+              class="dot" [class.active]="i === currentSlide"
+              (click)="goToSlide(i)"></button>
+    </div>
+    <button class="hero-arrow" (click)="nextSlide()">&#8594;</button>
+  </div>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="container trust-inner">
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span>Free Shipping over $75</span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+        <span>30-Day Free Returns</span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Secure Checkout</span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 9.79a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.92 1H7a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>24/7 Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="categories-grid">
+      <a *ngFor="let cat of categories" [routerLink]="'/shop'" [queryParams]="{category: cat.slug}" class="category-card">
+        <div class="cat-image" [style.background]="'url(' + cat.image + ') center/cover'">
+          <div class="cat-overlay">
+            <h3>{{ cat.name }}</h3>
+            <span>{{ cat.productCount }} Products</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section bg-grey">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <p>Hand-picked favourites from our team</p>
+    </div>
+    <div class="products-grid">
+      <app-product-card *ngFor="let p of featuredProducts" [product]="p"></app-product-card>
+    </div>
+    <div class="text-center mt-24">
+      <a routerLink="/shop" class="btn btn-outline-dark btn-lg">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Banner -->
+<section class="promo-banner">
+  <div class="container promo-inner">
+    <div class="promo-text">
+      <span class="promo-eyebrow">Limited Time Offer</span>
+      <h2>Summer Sale — Up to 50% Off</h2>
+      <p>Shop our biggest sale of the year. Hundreds of styles discounted for a limited time.</p>
+      <a routerLink="/shop" [queryParams]="{category:'sale'}" class="btn btn-primary btn-lg">Shop the Sale</a>
+    </div>
+    <div class="promo-countdown">
+      <div class="countdown-unit"><span class="count-num">03</span><span class="count-label">Days</span></div>
+      <div class="count-sep">:</div>
+      <div class="countdown-unit"><span class="count-num">18</span><span class="count-label">Hours</span></div>
+      <div class="count-sep">:</div>
+      <div class="countdown-unit"><span class="count-num">42</span><span class="count-label">Mins</span></div>
+      <div class="count-sep">:</div>
+      <div class="countdown-unit"><span class="count-num">09</span><span class="count-label">Secs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Best Sellers</h2>
+      <p>The styles our customers love most</p>
+    </div>
+    <div class="products-grid-4">
+      <app-product-card *ngFor="let p of bestSellers" [product]="p"></app-product-card>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section bg-grey reviews-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Customers Say</h2>
+      <p>Trusted by 10,000+ happy shoppers worldwide</p>
+    </div>
+    <div class="reviews-grid">
+      <div *ngFor="let review of reviews" class="review-card">
+        <div class="review-stars">
+          <span *ngFor="let s of stars" class="star">&#9733;</span>
+        </div>
+        <h4>{{ review.title }}</h4>
+        <p>{{ review.body }}</p>
+        <div class="review-author">
+          <div class="author-avatar">{{ review.author[0] }}</div>
+          <div>
+            <div class="author-name">{{ review.author }}</div>
+            <div class="author-loc">{{ review.location }}</div>
+          </div>
+        </div>
+        <div class="reviewed-product">Purchased: {{ review.product }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Strip -->
+<section class="features-strip">
+  <div class="container features-inner">
+    <div class="feature">
+      <div class="feature-icon">&#127807;</div>
+      <h4>Sustainable Materials</h4>
+      <p>Organic and recycled fibres across our range</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#9978;</div>
+      <h4>Ethically Made</h4>
+      <p>Fair wages and safe conditions — always</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#128230;</div>
+      <h4>Carbon-Neutral Delivery</h4>
+      <p>Offset shipping emissions on every order</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">&#9825;</div>
+      <h4>Give Back</h4>
+      <p>1% of every sale donated to reforestation</p>
+    </div>
+  </div>
+</section>
